@@ -1,0 +1,38 @@
+[
+ {
+  "m": 1,
+  "d": 1,
+  "name": "New Year",
+  "cat": "New Year"
+ },
+ {
+  "m": 2,
+  "d": 14,
+  "name": "Valentine's Day",
+  "cat": "Love"
+ },
+ {
+  "m": 2,
+  "d": 21,
+  "name": "International Mother Language Day",
+  "cat": "Language Day"
+ },
+ {
+  "m": 3,
+  "d": 26,
+  "name": "Independence Day",
+  "cat": "Independence Day"
+ },
+ {
+  "m": 4,
+  "d": 14,
+  "name": "Pohela Boishakh",
+  "cat": "Pohela Boishakh"
+ },
+ {
+  "m": 12,
+  "d": 16,
+  "name": "Victory Day",
+  "cat": "Victory Day"
+ }
+]

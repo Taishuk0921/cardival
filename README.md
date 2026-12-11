@@ -34,3 +34,10 @@ Visitors can also choose a text style (Clean, Round, Classic, all with Bangla su
 ## Link previews
 `public/og.png` is the picture shown when the site link is shared. The address inside `public/index.html`
 (`https://cardival.vercel.app/og.png`) must match your real domain.
+
+## Occasions and dates
+Each occasion is a folder on the home page. Fixed dates (New Year, Victory Day, Independence Day, Language Day,
+Pohela Boishakh, Valentine's Day) are listed in `public/events.json` as month (m) and day (d). Within 10 days of one,
+the home page shows its cards at the top. Moving dates (Eid, Puja) come from the calendar feed.
+To add a new occasion: add its name to the `CATS` list in `public/index.html`, add cards with that name in
+`cards.json`, and (optional) add its date to `events.json`.
