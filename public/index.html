@@ -135,7 +135,8 @@ footer{padding:26px 0;border-top:2px solid var(--bd);text-align:center;color:var
 @media(hover:none){.fcard{transform:translateY(-24%) rotate(var(--r))}}
 .gback{margin-bottom:6px}
 /* spotlight line in hero */
-.soon{margin:0 0 1.4rem!important;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.soon{margin:0 0 1.4rem!important;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-weight:600}
+.soonrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .soon .btn{--bd:#2a0e17}
 /* tiles in an open folder */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:34px 26px}
@@ -266,14 +267,15 @@ function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.f
 function dec(t){try{t=t.replace(/-/g,"+").replace(/_/g,"/");const s=atob(t),b=Uint8Array.from(s,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
 const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 
-const CATS=["Birthday","Love","Friendship","Thank you","Congrats","Eid","Puja","New Year","Pohela Boishakh","Victory Day","Independence Day","Language Day"];
+const CATS=["Birthday","Love","Friendship","Thank you","Congrats","Eid","Puja","New Year","Pohela Boishakh","Victory Day","Martyred Intellectuals Day","Independence Day","Language Day","Christmas"];
 const FONTS={fun:{n:"Fun",css:"'Bagel Fat One','Hind Siliguri',sans-serif",fam:"'Bagel Fat One'",w:400},clean:{n:"Clean",css:"'Hind Siliguri',sans-serif",fam:"'Hind Siliguri'",w:600},round:{n:"Round",css:"'Baloo Da 2',cursive",fam:"'Baloo Da 2'",w:600},classic:{n:"Classic",css:"'Noto Serif Bengali',Georgia,serif",fam:"'Noto Serif Bengali'",w:600}};
 const SW=["#ffffff","#2a0e17","#ffd36b","#ff7a93","#7ee0d2"];
 const EMOJIS=["🎂","🎈","🎁","🎉","🥳","❤️","💕","🌹","🌸","🌺","🪷","✨","⭐","🌙","🕌","🪔","🎆","🎊","🙏","🤝","🕊️","📖","🌾","☀️","🌈","🦚","🔱","🥭","🍰","🎶","😊","😍","🥰","💐","👏","🏆","🎓","🍀","💚","🥂"];
 let CARDS=[],cur=null,cat=null,layers=[],sel=-1,drag=null,EVENTS=[];
 
 function bgOf(c){const g=`linear-gradient(135deg,${c.g[0]},${c.g[1]})`;return c.img?`url(${c.img}) center/cover,${g}`:g}
-function defaultLayers(c){return [{k:"t",t:c.t,x:50,y:24,s:c.t.length>22?7.5:10,f:"fun",c:"#ffffff"},{k:"t",t:c.m,x:50,y:46,s:4.6,f:"clean",c:"#ffffff"}]}
+function inkNow(){return (cur&&cur.ink)||"#ffffff"}
+function defaultLayers(c){if(Array.isArray(c.layers))return c.layers.map(x=>({...x}));return [{k:"t",t:c.t,x:50,y:24,s:c.t.length>22?7.5:10,f:"fun",c:"#ffffff"},{k:"t",t:c.m,x:50,y:46,s:4.6,f:"clean",c:"#ffffff"}]}
 function layerHTML(L,i,d){
   const on=d.edit&&i===d.sel,cls="ly "+(L.k==="p"?"pw"+(L.ci?" circ":""):L.k==="e"?"el":"tl")+(on?" sel":"");
   const pos=`left:${L.x}%;top:${L.y}%;`,ctl="";
@@ -376,12 +378,12 @@ function syncRole(role,text){
   const i=layers.findIndex(L=>L.r===role);
   if(!text){if(i>=0){layers.splice(i,1);if(sel===i)sel=-1;else if(sel>i)sel--;drawSel()}}
   else if(i>=0){layers[i].t=text;if(sel===i){const t=$("#selT");if(t)t.value=text}}
-  else layers.push({k:"t",t:text,x:50,y:role==="to"?36:72,s:5,f:"clean",c:"#ffffff",r:role});
+  else layers.push({k:"t",t:text,x:50,y:role==="to"?36:72,s:5,f:"clean",c:inkNow(),r:role});
   drawPreview();
 }
 $("#to").addEventListener("input",e=>{const v=e.target.value.trim();syncRole("to",v?"Dear "+v+",":"")});
 $("#from").addEventListener("input",e=>{const v=e.target.value.trim();syncRole("from",v?"— "+v:"")});
-$("#addText").onclick=()=>{layers.push({k:"t",t:"Your text",x:50,y:62,s:6,f:"clean",c:"#ffffff"});select(layers.length-1);const t=$("#selT");if(t){t.focus();t.select()}};
+$("#addText").onclick=()=>{layers.push({k:"t",t:"Your text",x:50,y:62,s:6,f:"clean",c:inkNow()});select(layers.length-1);const t=$("#selT");if(t){t.focus();t.select()}};
 $("#emojiBox").innerHTML=EMOJIS.map(e=>`<button data-e="${e}" aria-label="Add ${e}">${e}</button>`).join("");
 $("#addEmoji").onclick=()=>$("#emojiBox").classList.toggle("hide");
 $("#emojiBox").onclick=e=>{const b=e.target.closest("[data-e]");if(!b)return;layers.push({k:"e",t:b.dataset.e,x:50,y:32,s:20});select(layers.length-1);$("#emojiBox").classList.add("hide")};
@@ -548,6 +550,7 @@ $("#sendFb").onclick=async()=>{
 
 /* upcoming events: fixed dates (events.json) plus the calendar feed */
 function catFor(n){n=n.toLowerCase();
+  if(/intellectual/.test(n))return "Martyred Intellectuals Day";if(/christmas|xmas/.test(n))return "Christmas";
   if(/new year/.test(n))return "New Year";if(/boishakh|noboborsho|baishakh/.test(n))return "Pohela Boishakh";if(/victory/.test(n))return "Victory Day";if(/independence/.test(n))return "Independence Day";
   if(/language|ekushey|shaheed/.test(n))return "Language Day";if(/puja|durga|kali|saraswati|lakshmi|laxmi|janmashtami|diwali|dipabali|bijoya|navaratri|dussehra/.test(n))return "Puja";
   if(/eid|ramadan|ramzan|fitr|adha/.test(n))return "Eid";if(/valentine|love/.test(n))return "Love";if(/friend/.test(n))return "Friendship";if(/mother|father|teacher|thank/.test(n))return "Thank you";return "Congrats"}
@@ -565,10 +568,16 @@ async function loadEvents(){
   if(!EVENTS.length)return;
   $("#evgrid").innerHTML=EVENTS.map(e=>`<div class="tix"><div class="stub"><b>${e.date.getDate()}</b>${e.date.toLocaleString("en",{month:"short"})}</div><div class="info"><strong>${esc(e.name)}</strong><span class="note" style="margin:0">${when(e.days)}</span><button class="btn small" data-folder="${esc(e.cat)}">See cards</button></div></div>`).join("");
   $("#events").classList.remove("hide");$("#navEv").classList.remove("hide");
-  const sp=EVENTS.find(e=>e.days<=10);
-  if(sp){
-    const list=CARDS.filter(c=>c.c===sp.cat);
-    if(list.length){drawFan(list);$("#soon").innerHTML=`<span>${esc(sp.name)} is ${when(sp.days)}.</span><button class="btn small" data-folder="${esc(sp.cat)}">See ${esc(sp.cat)} cards</button>`;$("#soon").classList.remove("hide")}
+  const soon=EVENTS.filter(e=>e.days<=10);
+  if(soon.length){
+    const pool=[];
+    soon.forEach(e=>{const l=CARDS.filter(c=>c.c===e.cat);if(l.length&&!pool.includes(l[0]))pool.push(l[0])});
+    CARDS.filter(c=>c.c===soon[0].cat).forEach(c=>{if(pool.length<3&&!pool.includes(c))pool.push(c)});
+    if(pool.length){
+      drawFan(pool);
+      $("#soon").innerHTML=soon.slice(0,3).map(e=>`<span class="soonrow"><span>${esc(e.name)} is ${when(e.days)}.</span><button class="btn small" data-folder="${esc(e.cat)}">See cards</button></span>`).join("");
+      $("#soon").classList.remove("hide");
+    }
   }
 }
 

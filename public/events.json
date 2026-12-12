@@ -31,8 +31,20 @@
  },
  {
   "m": 12,
+  "d": 14,
+  "name": "Martyred Intellectuals Day",
+  "cat": "Martyred Intellectuals Day"
+ },
+ {
+  "m": 12,
   "d": 16,
   "name": "Victory Day",
   "cat": "Victory Day"
+ },
+ {
+  "m": 12,
+  "d": 25,
+  "name": "Christmas",
+  "cat": "Christmas"
  }
 ]

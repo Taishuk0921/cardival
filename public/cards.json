@@ -31,11 +31,22 @@
  {"id":30,"c":"Pohela Boishakh","e":"🌺","t":"Shubho Noboborsho","g":["#e63946","#f4a261"],"m":"শুভ নববর্ষ! May the new year bring joy and prosperity."},
  {"id":31,"c":"Pohela Boishakh","e":"🥭","t":"শুভ নববর্ষ","g":["#f77f00","#e63946"],"m":"নতুন বছর সবার জীবনে সুখ ও শান্তি বয়ে আনুক।"},
  {"id":32,"c":"Pohela Boishakh","e":"🌾","t":"Happy Pohela Boishakh","g":["#d62828","#f77f00"],"m":"Let us welcome the new year with sweets, colors and love."},
+ {"id":40,"c":"Victory Day","e":"🕊️","t":"Victory Day Mandala","g":["#0b3d2b","#0a2a1d"],"m":"","img":"/cards/victory-mandala-green.jpg","layers":[],"ink":"#ffffff"},
+ {"id":41,"c":"Victory Day","e":"💚","t":"Victory Day Greetings","g":["#ffffff","#e8f1ea"],"m":"","img":"/cards/victory-typography.jpg","layers":[],"ink":"#2a0e17"},
+ {"id":42,"c":"Victory Day","e":"🌙","t":"Victory Day Night","g":["#0d3b2b","#082a1f"],"m":"","img":"/cards/victory-night.jpg","layers":[],"ink":"#ffffff"},
+ {"id":43,"c":"Victory Day","e":"⭐","t":"16 December","g":["#0b6b4e","#e33a4a"],"m":"","img":"/cards/victory-16-december.jpg","layers":[],"ink":"#ffffff"},
+ {"id":44,"c":"Victory Day","e":"🌿","t":"Victory Day Heroes","g":["#ffffff","#1e3a2b"],"m":"","img":"/cards/victory-heroes.jpg","layers":[],"ink":"#ffffff"},
  {"id":33,"c":"Victory Day","e":"🕊️","t":"Happy Victory Day","g":["#006a4e","#f42a41"],"m":"We remember the sacrifices that brought us this day."},
  {"id":34,"c":"Victory Day","e":"⭐","t":"বিজয় দিবসের শুভেচ্ছা","g":["#00573f","#e63946"],"m":"১৬ ডিসেম্বর: সকল শহীদ ও বীর মুক্তিযোদ্ধাদের প্রতি শ্রদ্ধা।"},
  {"id":35,"c":"Victory Day","e":"💚","t":"Proud on Victory Day","g":["#0a5c36","#f42a41"],"m":"Proud of our history, hopeful for our future."},
  {"id":36,"c":"Independence Day","e":"⭐","t":"Happy Independence Day","g":["#006a4e","#f42a41"],"m":"Celebrating 26 March, the day our story began."},
  {"id":37,"c":"Independence Day","e":"💚","t":"স্বাধীনতা দিবসের শুভেচ্ছা","g":["#087f5b","#d9480f"],"m":"২৬ মার্চ: স্বাধীনতার এই দিনে সবাইকে শুভেচ্ছা।"},
  {"id":38,"c":"Language Day","e":"📖","t":"International Mother Language Day","g":["#1b2a49","#c0392b"],"m":"21 February: we honour the language that unites us."},
- {"id":39,"c":"Language Day","e":"🌺","t":"আন্তর্জাতিক মাতৃভাষা দিবস","g":["#232526","#b21f1f"],"m":"ভাষা শহীদদের প্রতি আমাদের গভীর শ্রদ্ধা।"}
+ {"id":39,"c":"Language Day","e":"🌺","t":"আন্তর্জাতিক মাতৃভাষা দিবস","g":["#232526","#b21f1f"],"m":"ভাষা শহীদদের প্রতি আমাদের গভীর শ্রদ্ধা।"},
+ {"id":45,"c":"Martyred Intellectuals Day","e":"🕯️","t":"Intellectuals Day Memorial","g":["#bfe0f0","#c0602f"],"m":"","img":"/cards/intellectuals-memorial.jpg","layers":[],"ink":"#2a0e17"},
+ {"id":46,"c":"Martyred Intellectuals Day","e":"🕊️","t":"Intellectuals Day Reflection","g":["#a8d4ee","#c0602f"],"m":"","img":"/cards/intellectuals-reflection.jpg","layers":[],"ink":"#2a0e17"},
+ {"id":47,"c":"Martyred Intellectuals Day","e":"🕯️","t":"Intellectuals Day Wall","g":["#cfe3ea","#c0602f"],"m":"","img":"/cards/intellectuals-wall.jpg","layers":[],"ink":"#2a0e17"},
+ {"id":48,"c":"Christmas","e":"🎄","t":"Merry Christmas Red","g":["#a51e2b","#7d1420"],"m":"","img":"/cards/christmas-red.jpg","layers":[],"ink":"#ffffff"},
+ {"id":49,"c":"Christmas","e":"🎄","t":"Merry Christmas Green","g":["#0e5a2e","#06361c"],"m":"","img":"/cards/christmas-green.jpg","layers":[],"ink":"#ffffff"},
+ {"id":50,"c":"Christmas","e":"🎁","t":"Merry Christmas White","g":["#ffffff","#e7efe9"],"m":"","img":"/cards/christmas-white.jpg","layers":[],"ink":"#2a0e17"}
 ]
