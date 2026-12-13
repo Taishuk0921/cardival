@@ -246,6 +246,7 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
       <p class="note">Click anything on the card to select it. Drag to move, drag the white dot to resize, press the x to delete.</p>
       <div id="selbox" class="hide"></div>
       <span class="lab">Send it</span>
+      <label class="check" style="margin:0 0 12px"><input type="checkbox" id="wm"> Add a small Cardival logo in the corner of the image</label>
       <div class="send">
         <button class="btn wa" id="wa">WhatsApp</button><button class="btn msgr" id="msgr">Messenger</button><button class="btn ig" id="ig">Instagram</button>
         <button class="btn" id="dl">Download image</button><button class="btn alt" id="copy">Copy link</button>
@@ -497,8 +498,7 @@ async function renderCanvas(){
       const top=cy-lines.length*lh/2;lines.forEach((l,i)=>x.fillText(l,cx,top+(i+.5)*lh));
     }
   }
-  try{const im=await loadImg("/cardival-logo.png?v=7"),lw=360,lh=lw*im.height/im.width,lx=(W-lw)/2,ly=H-lh-40;x.save();x.beginPath();if(x.roundRect)x.roundRect(lx,ly,lw,lh,26);else x.rect(lx,ly,lw,lh);x.clip();x.drawImage(im,lx,ly,lw,lh);x.restore()}
-  catch(e){x.font="34px sans-serif";x.fillStyle="#fff";x.fillText("Made with Cardival",W/2,H-60)}
+  if($("#wm").checked){try{const im=await loadImg("/cardival-logo.png?v=7"),lw=190,lh=lw*im.height/im.width,lx=W-lw-28,ly=H-lh-28;x.save();x.beginPath();if(x.roundRect)x.roundRect(lx,ly,lw,lh,14);else x.rect(lx,ly,lw,lh);x.clip();x.drawImage(im,lx,ly,lw,lh);x.restore()}catch(e){}}
   return cv;
 }
 async function cardFile(){const cv=await renderCanvas();return new Promise(r=>cv.toBlob(b=>r(new File([b],"cardival-card.png",{type:"image/png"})),"image/png"))}
