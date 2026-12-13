@@ -1,4 +1,7 @@
 [
+ {"id":57,"c":"Birthday","e":"🎂","t":"Happy Birthday Dark","g":["#04141c","#020c12"],"m":"","img":"/cards/birthday-dark.jpg","layers":[],"ink":"#ffffff"},
+ {"id":58,"c":"Birthday","e":"🎈","t":"Happy Birthday Bright","g":["#f4f4f4","#e8e8e8"],"m":"","img":"/cards/birthday-bright.jpg","layers":[],"ink":"#2a0e17"},
+ {"id":59,"c":"Birthday","e":"🎁","t":"Birthday From All of Us","g":["#ff1f55","#c00020"],"m":"","img":"/cards/birthday-from-all-of-us.jpg","layers":[],"ink":"#ffffff"},
  {"id":1,"c":"Birthday","e":"🎂","t":"Happy Birthday!","g":["#ff9a5a","#e0447c"],"m":"Wishing you a day full of joy, cake and laughter."},
  {"id":2,"c":"Birthday","e":"🎈","t":"Another Year Brighter","g":["#36d1dc","#5b86e5"],"m":"May this year bring everything you dream of."},
  {"id":3,"c":"Birthday","e":"🎁","t":"Party Time!","g":["#f7971e","#ffd200"],"m":"Eat, laugh and celebrate. You deserve it!"},
