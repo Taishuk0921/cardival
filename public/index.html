@@ -118,21 +118,28 @@ footer{padding:26px 0;border-top:2px solid var(--bd);text-align:center;color:var
 .ctl .del,.ctl .hdl{pointer-events:auto}
 .hdl{position:absolute;right:-12px;bottom:-12px;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--maroon);cursor:nwse-resize}
 .del{position:absolute;right:-14px;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:700 16px/22px sans-serif;text-align:center;cursor:pointer;border:2px solid #fff}
-/* folders */
-.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:58px 28px;padding-top:36px}
-.folder{position:relative;border:0;background:none;padding:0;aspect-ratio:1.2;cursor:pointer;text-align:left;--fc:#f5b335}
-.folder:nth-child(5n+2){--fc:#e8506f}.folder:nth-child(5n+3){--fc:#5fc4b4}.folder:nth-child(5n+4){--fc:#ffc9bd}.folder:nth-child(5n+5){--fc:#ff9a5c}
-.fb,.ff{position:absolute;left:0;right:0;background:var(--fc);border:2px solid var(--bd)}
-.fb{top:10%;bottom:0;border-radius:8px 18px 18px 18px;filter:brightness(.86)}
-.fb:before{content:"";position:absolute;left:-2px;bottom:calc(100% - 2px);width:40%;height:20px;background:var(--fc);border:2px solid var(--bd);border-bottom:0;border-radius:12px 12px 0 0}
-.ff{bottom:0;height:56%;border-radius:8px 18px 18px 18px;padding:10px 16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--ink);box-shadow:0 -4px 0 rgba(0,0,0,.08)}
-.ff b{font:1.35rem/1.1 var(--fd)}.ff i{font-style:normal;font-size:.9rem;opacity:.8}
-.fcards{position:absolute;left:7%;right:7%;top:0;bottom:36%;pointer-events:none}
-.fcard{position:absolute;bottom:0;width:44%;transform:translateY(14%) rotate(var(--r));transition:transform .35s cubic-bezier(.2,.9,.3,1.25)}
-.fcard:nth-child(1){left:0;--r:-8deg}.fcard:nth-child(2){left:28%;--r:2deg;transition-delay:.04s}.fcard:nth-child(3){right:0;--r:9deg;transition-delay:.08s}
-.fcard .face{box-shadow:3px 3px 0 var(--ink)}
-.folder:hover .fcard,.folder:focus-visible .fcard{transform:translateY(-38%) rotate(var(--r))}
-@media(hover:none){.fcard{transform:translateY(-24%) rotate(var(--r))}}
+/* occasion envelopes */
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:125px 30px;padding-top:115px}
+.folder{position:relative;border:0;background:none;padding:0;aspect-ratio:1.45;cursor:pointer;text-align:left;--c1:#f5b335;--c2:#e8506f;--paper:#fff6ec;--stripe:repeating-linear-gradient(-45deg,var(--c1) 0 13px,#fffdfb 13px 26px,var(--c2) 26px 39px,#fffdfb 39px 52px)}
+:root[data-theme=dark] .folder{--paper:#2d1721}
+.folder>span{position:absolute;display:block}
+.eb,.ef{inset:0;background:var(--paper) radial-gradient(color-mix(in srgb,var(--c1) 34%,transparent) 1.7px,transparent 1.9px) 0 0/15px 15px;border:9px solid transparent;border-image:var(--stripe) 9}
+.eb{z-index:1;outline:2px solid var(--bd)}
+.ef{z-index:4;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.efl{inset:0;z-index:3;background:var(--bd);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);transform:translateY(-3px)}
+.eflap{left:0;right:0;top:0;height:58%;z-index:5;background:var(--bd);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transform:perspective(700px) rotateX(0);transition:transform .45s cubic-bezier(.3,.8,.3,1),z-index 0s .22s}
+.eflap:after{content:"";position:absolute;left:2.4%;right:2.4%;top:0;height:93%;background:repeating-linear-gradient(-45deg,var(--c1) 0 13px,color-mix(in srgb,var(--c1) 78%,#000) 13px 26px);clip-path:polygon(0 0,100% 0,50% 100%)}
+.eseal{left:50%;top:58%;width:15%;aspect-ratio:1;margin:-7.5% 0 0 -7.5%;border-radius:50%;background:var(--c2);border:2px solid var(--bd);display:grid!important;place-items:center;font-size:1.15rem;z-index:6;transition:opacity .25s}
+.elabel{left:0;right:0;bottom:8%;z-index:7;text-align:center;color:var(--tx);line-height:1.1;padding:0 8%}
+.elabel b{display:block;font:1.2rem/1.1 var(--fd)}.elabel i{font-style:normal;font-size:.85rem;color:var(--mut)}
+.fcards{left:7%;right:7%;bottom:9%;height:0;z-index:3}
+.fcard{position:absolute;bottom:0;width:44%;transform:translateY(0) rotate(0);transition:transform .45s cubic-bezier(.2,.9,.3,1.2) .12s}
+.fcard:nth-child(1){left:0;--r:-7deg}.fcard:nth-child(2){left:28%;--r:1deg}.fcard:nth-child(3){right:0;--r:8deg}
+.fcard .face{box-shadow:2px 2px 0 var(--ink);border-radius:12px}
+.folder:hover .eflap,.folder:focus-visible .eflap{transform:perspective(700px) rotateX(180deg);z-index:2}
+.folder:hover .eseal,.folder:focus-visible .eseal{opacity:0}
+.folder:hover .fcard,.folder:focus-visible .fcard{transform:translateY(-100%) rotate(var(--r))}
+@media(hover:none){.eflap{transform:perspective(700px) rotateX(180deg);z-index:2}.eseal{opacity:0}.fcard{transform:translateY(-82%) rotate(var(--r))}}
 .gback{margin-bottom:6px}
 /* spotlight line in hero */
 .soon{margin:0 0 1.4rem!important;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-weight:600}
@@ -163,21 +170,21 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
 #viewer .desk{position:static;max-width:560px;margin:auto}
 /* gift envelope */
 .gift{border:0;background:none;cursor:pointer;display:block;margin:10px auto;text-align:center;color:var(--tx)}
-.env{position:relative;display:block;width:min(360px,80vw);aspect-ratio:1.45;perspective:900px;margin:0 auto}
-.env>span{position:absolute;display:block}
-.eback{inset:0;background:#7d1a31;border:2px solid var(--bd);border-radius:10px}
-.ecard{left:8%;right:8%;top:8%;bottom:10%;background:#fff4f0;border:2px solid var(--bd);border-radius:8px;transition:transform .6s .35s}
-.efront{inset:0;background:#a42a45;clip-path:polygon(0 100%,0 30%,50% 66%,100% 30%,100% 100%);border-radius:10px}
-.eflap{left:0;right:0;top:0;height:66%;background:#c43b5b;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s;z-index:3}
-.eseal{left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--gold);border:2px solid var(--bd);display:grid!important;place-items:center;color:var(--maroon);font-size:1.3rem;z-index:4;transition:opacity .3s}
-.gift.open .eflap{transform:rotateX(180deg);z-index:0}
-.gift.open .ecard{transform:translateY(-34%)}
-.gift.open .eseal{opacity:0}
+.genv{position:relative;display:block;width:min(360px,80vw);aspect-ratio:1.45;perspective:900px;margin:0 auto}
+.genv>span{position:absolute;display:block}
+.geback{inset:0;background:#7d1a31;border:2px solid var(--bd);border-radius:10px}
+.gecard{left:8%;right:8%;top:8%;bottom:10%;background:#fff4f0;border:2px solid var(--bd);border-radius:8px;transition:transform .6s .35s}
+.gefront{inset:0;background:#a42a45;clip-path:polygon(0 100%,0 30%,50% 66%,100% 30%,100% 100%);border-radius:10px}
+.geflap{left:0;right:0;top:0;height:66%;background:#c43b5b;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .6s;z-index:3}
+.geseal{left:50%;top:58%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--gold);border:2px solid var(--bd);display:grid!important;place-items:center;color:var(--maroon);font-size:1.3rem;z-index:4;transition:opacity .3s}
+.gift.open .geflap{transform:rotateX(180deg);z-index:0}
+.gift.open .gecard{transform:translateY(-34%)}
+.gift.open .geseal{opacity:0}
 .tap{display:block;margin-top:16px;font:1.5rem var(--fd)}
-.gift:hover .eflap{transform:rotateX(18deg)}.gift.open:hover .eflap{transform:rotateX(180deg)}
+.gift:hover .geflap{transform:rotateX(18deg)}.gift.open:hover .geflap{transform:rotateX(180deg)}
 .pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes pop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
-@media(max-width:860px){.folders{gap:52px 18px;grid-template-columns:repeat(2,1fr)}.ff b{font-size:1.05rem}.egrid{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:860px){.folders{gap:105px 14px;grid-template-columns:repeat(2,1fr);padding-top:95px}.elabel b{font-size:.95rem}.elabel i{font-size:.75rem}.eseal{font-size:.8rem}.egrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:860px){.hero .wrap,.work,.talk .wrap{grid-template-columns:1fr}.fan{height:380px}.fc{width:172px;margin:-112px 0 0 -86px}.fc:nth-child(1){--x:-66px}.fc:nth-child(3){--x:66px}.fan:hover .fc:nth-child(1){--x:-66px}.fan:hover .fc:nth-child(3){--x:66px}.desk{position:static}section{padding:48px 0}.hero{padding-top:64px}.logo img{height:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -251,7 +258,7 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
 
 <main id="viewer" class="hide"><section><div class="wrap" style="text-align:center">
   <h2 id="vTitle" style="margin-bottom:22px">A card is waiting for you</h2>
-  <button class="gift" id="gift" aria-label="Open your card"><span class="env"><span class="eback"></span><span class="ecard"></span><span class="efront"></span><span class="eflap"></span><span class="eseal">♥</span></span><span class="tap">Tap to open</span></button>
+  <button class="gift" id="gift" aria-label="Open your card"><span class="genv"><span class="geback"></span><span class="gecard"></span><span class="gefront"></span><span class="geflap"></span><span class="geseal">♥</span></span><span class="tap">Tap to open</span></button>
   <div class="desk hide" id="shared"></div>
   <div class="send" style="justify-content:center;margin-top:24px"><button class="btn" data-go="gallery">Make your own</button></div>
 </div></section></main>
@@ -320,7 +327,8 @@ function drawFan(list){
   fan.onclick=e=>{const b=e.target.closest("[data-id]");if(b)openEditor(+b.dataset.id)};
 }
 function drawTape(){const words=[...new Set(CARDS.map(c=>c.t))].filter(t=>/^[\x20-\x7e]+$/.test(t)).slice(0,14);$("#tape").innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join("")}
-function folderHTML(n,list){return `<button class="folder" data-folder="${esc(n)}" aria-label="Open ${esc(n)} cards"><span class="fb"></span><span class="fcards">${list.slice(0,3).map(c=>`<span class="fcard">${face(c)}</span>`).join("")}</span><span class="ff"><b>${esc(n)}</b><i>${list.length} cards</i></span></button>`}
+const THEME={"Birthday":["#f5b335","#e8506f","🎂"],"Love":["#e8506f","#a42a45","💕"],"Friendship":["#2fa896","#f5b335","🤝"],"Thank you":["#ff8a4c","#a42a45","🙏"],"Congrats":["#e8506f","#14776b","🎉"],"Eid":["#14776b","#f5b335","🌙"],"Puja":["#d9480f","#f5b335","🪔"],"New Year":["#1d3557","#f5b335","🎆"],"Pohela Boishakh":["#e63946","#f5b335","🌺"],"Victory Day":["#006a4e","#f42a41","🕊️"],"Martyred Intellectuals Day":["#2f6f9f","#a42a45","🕯️"],"Independence Day":["#006a4e","#f42a41","⭐"],"Language Day":["#b21f1f","#2a0e17","📖"],"Christmas":["#b3202c","#0e5a2e","🎄"]};
+function folderHTML(n,list){const t=THEME[n]||["#f5b335","#e8506f","🎉"];return `<button class="folder" data-folder="${esc(n)}" style="--c1:${t[0]};--c2:${t[1]}" aria-label="Open ${esc(n)} cards"><span class="eb"></span><span class="fcards">${list.slice(0,3).map(c=>`<span class="fcard">${face(c)}</span>`).join("")}</span><span class="efl"></span><span class="ef"></span><span class="eflap"></span><span class="eseal">${t[2]}</span><span class="elabel"><b>${esc(n)}</b><i>${list.length} cards</i></span></button>`}
 function drawGallery(){
   const inF=!!cat;
   $("#folders").classList.toggle("hide",inF);$("#folderView").classList.toggle("hide",!inF);
