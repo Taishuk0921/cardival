@@ -187,6 +187,12 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
 @media(max-width:860px){.folders{gap:105px 14px;grid-template-columns:repeat(2,1fr);padding-top:95px}.elabel b{font-size:.95rem}.elabel i{font-size:.75rem}.eseal{font-size:.8rem}.egrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:860px){.hero .wrap,.work,.talk .wrap{grid-template-columns:1fr}.fan{height:380px}.fc{width:172px;margin:-112px 0 0 -86px}.fc:nth-child(1){--x:-66px}.fc:nth-child(3){--x:66px}.fan:hover .fc:nth-child(1){--x:-66px}.fan:hover .fc:nth-child(3){--x:66px}.desk{position:static}section{padding:48px 0}.hero{padding-top:64px}.logo img{height:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.plusbox{aspect-ratio:1.45;border:3px dashed var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.plusic{width:66px;height:66px;border-radius:50%;background:var(--gold);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--bd);display:grid;place-items:center;font:700 2.6rem/1 var(--fb);color:var(--ink);transition:transform .3s}
+.plusbox:hover .plusic,.plusbox:focus-visible .plusic{transform:rotate(90deg) scale(1.08)}
+.plusbox b{font:1.25rem/1.1 var(--fd);margin-top:8px}.plusbox i{font-style:normal;color:var(--mut);font-size:.9rem}
+.bgsw{width:42px;height:42px;border-radius:12px;border:2px solid var(--bd);cursor:pointer;padding:0}
+.bgsw.on{box-shadow:0 0 0 3px var(--pn),0 0 0 5px var(--maroon)}
 </style>
 </head>
 <body>
@@ -239,6 +245,7 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
     <div class="panel">
       <label for="to">Who is it for? (optional)</label><input type="text" id="to" maxlength="40" placeholder="Rahim">
       <label for="from">Who is it from? (optional)</label><input type="text" id="from" maxlength="40" placeholder="Nila">
+      <div id="bgbox" class="hide"><span class="lab">Background</span><div class="opts" id="bgs"></div></div>
       <span class="lab">Add to your card</span>
       <div class="tools"><button class="btn small" id="addText">Text</button><button class="btn small" id="addEmoji">Emoji</button><label class="btn small" for="photo" style="margin:0">Photo</label></div>
       <input type="file" id="photo" accept="image/*" multiple hidden>
@@ -279,6 +286,7 @@ const CATS=["Birthday","Love","Friendship","Thank you","Congrats","Eid","Puja","
 const FONTS={fun:{n:"Fun",css:"'Bagel Fat One','Hind Siliguri',sans-serif",fam:"'Bagel Fat One'",w:400},clean:{n:"Clean",css:"'Hind Siliguri',sans-serif",fam:"'Hind Siliguri'",w:600},round:{n:"Round",css:"'Baloo Da 2',cursive",fam:"'Baloo Da 2'",w:600},classic:{n:"Classic",css:"'Noto Serif Bengali',Georgia,serif",fam:"'Noto Serif Bengali'",w:600}};
 const SW=["#ffffff","#2a0e17","#ffd36b","#ff7a93","#7ee0d2"];
 const EMOJIS=["🎂","🎈","🎁","🎉","🥳","❤️","💕","🌹","🌸","🌺","🪷","✨","⭐","🌙","🕌","🪔","🎆","🎊","🙏","🤝","🕊️","📖","🌾","☀️","🌈","🦚","🔱","🥭","🍰","🎶","😊","😍","🥰","💐","👏","🏆","🎓","🍀","💚","🥂"];
+const vis=c=>!c.hidden&&!c.blank;
 let CARDS=[],cur=null,cat=null,layers=[],sel=-1,drag=null,EVENTS=[];
 
 function bgOf(c){const g=`linear-gradient(135deg,${c.g[0]},${c.g[1]})`;return c.img?`url(${c.img}) center/cover,${g}`:g}
@@ -314,37 +322,37 @@ function applyState(){
   if(location.pathname.startsWith("/c/")||h.startsWith("#c.")){route();return}
   if(h==="#make"&&cur){show("editor");return}
   show("main");
-  const n=h.startsWith("#f-")?decodeURIComponent(h.slice(3)):null;cat=CATS.includes(n)?n:null;drawGallery();
+  const n=h.startsWith("#f-")?decodeURIComponent(h.slice(3)):null;cat=(CATS.includes(n)||n==="Blank")?n:null;drawGallery();
 }
 window.addEventListener("popstate",applyState);
 
 /* hero fan, tape, folders */
 function drawFan(list){
-  const pick=(list&&list.length?list:[1,16,19].map(id=>CARDS.find(c=>c.id===id)).filter(Boolean)).slice(0,3);
+  const dflt=[58,48,52].map(id=>CARDS.find(c=>c.id===id)).filter(Boolean);const pick=(list&&list.length?list:(dflt.length?dflt:CARDS.filter(vis).slice(0,3))).slice(0,3);
   $("#fan").innerHTML=pick.map(c=>`<button class="fc" data-id="${c.id}" aria-label="Use ${esc(c.t)}">${face(c)}</button>`).join("");
   const fan=$("#fan");
   fan.onpointermove=e=>{const r=fan.getBoundingClientRect();fan.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*14+"deg");fan.style.setProperty("--rx",(-((e.clientY-r.top)/r.height-.5))*10+"deg")};
   fan.onpointerleave=()=>{fan.style.setProperty("--ry","0deg");fan.style.setProperty("--rx","0deg")};
   fan.onclick=e=>{const b=e.target.closest("[data-id]");if(b)openEditor(+b.dataset.id)};
 }
-function drawTape(){const words=[...new Set(CARDS.map(c=>c.t))].filter(t=>/^[\x20-\x7e]+$/.test(t)).slice(0,14);$("#tape").innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join("")}
+function drawTape(){const words=["Happy Birthday","Merry Christmas","Happy New Year","Happy Victory Day","Congratulations","Thank you","With love","Make every moment special"];$("#tape").innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join("")}
 const THEME={"Birthday":["#f5b335","#e8506f","🎂"],"Love":["#e8506f","#a42a45","💕"],"Friendship":["#2fa896","#f5b335","🤝"],"Thank you":["#ff8a4c","#a42a45","🙏"],"Congrats":["#e8506f","#14776b","🎉"],"Eid":["#14776b","#f5b335","🌙"],"Puja":["#d9480f","#f5b335","🪔"],"New Year":["#1d3557","#f5b335","🎆"],"Pohela Boishakh":["#e63946","#f5b335","🌺"],"Victory Day":["#006a4e","#f42a41","🕊️"],"Martyred Intellectuals Day":["#2f6f9f","#a42a45","🕯️"],"Independence Day":["#006a4e","#f42a41","⭐"],"Language Day":["#b21f1f","#2a0e17","📖"],"Christmas":["#b3202c","#0e5a2e","🎄"]};
 function folderHTML(n,list){const t=THEME[n]||["#f5b335","#e8506f","🎉"];return `<button class="folder" data-folder="${esc(n)}" style="--c1:${t[0]};--c2:${t[1]}" aria-label="Open ${esc(n)} cards"><span class="eb"></span><span class="fcards">${list.slice(0,3).map(c=>`<span class="fcard">${face(c)}</span>`).join("")}</span><span class="efl"></span><span class="ef"></span><span class="eflap"></span><span class="eseal">${t[2]}</span><span class="elabel"><b>${esc(n)}</b><i>${list.length} cards</i></span></button>`}
 function drawGallery(){
   const inF=!!cat;
   $("#folders").classList.toggle("hide",inF);$("#folderView").classList.toggle("hide",!inF);
-  $("#gTitle").textContent=inF?cat:"Pick an occasion";
+  $("#gTitle").textContent=inF?(cat==="Blank"?"Start from a blank card":cat):"Pick an occasion";
   if(!inF){
-    const fl=CATS.filter(n=>CARDS.some(c=>c.c===n));
+    const fl=CATS.filter(n=>CARDS.some(c=>vis(c)&&c.c===n));
     $("#count").textContent=fl.length+" occasions";
-    $("#folders").innerHTML=fl.map(n=>folderHTML(n,CARDS.filter(c=>c.c===n))).join("");
+    $("#folders").innerHTML='<button class="plusbox" data-folder="Blank" aria-label="Make your own blank card"><span class="plusic">+</span><b>Make your own</b><i>Start from a blank card</i></button>'+fl.map(n=>folderHTML(n,CARDS.filter(c=>vis(c)&&c.c===n))).join("");
   }else{
-    const list=CARDS.filter(c=>c.c===cat);$("#count").textContent=list.length+" cards";
+    const list=cat==="Blank"?CARDS.filter(c=>c.blank):CARDS.filter(c=>vis(c)&&c.c===cat);$("#count").textContent=cat==="Blank"?"Pick a background":list.length+" cards";
     $("#grid").innerHTML=list.map(c=>`<button class="tile" data-id="${c.id}">${face(c)}<span class="cap">${esc(c.t)}</span></button>`).join("");
   }
 }
 function openFolder(n,push=true){
-  if(!CATS.includes(n))return;
+  if(n!=="Blank"&&!CATS.includes(n))return;
   if($("#main").classList.contains("hide"))show("main");
   cat=n;drawGallery();
   if(push)history.pushState({f:1},"","#f-"+encodeURIComponent(n));
@@ -457,10 +465,15 @@ document.addEventListener("keydown",e=>{
   if($("#editor").classList.contains("hide")||sel<0)return;
   if((e.key==="Delete"||e.key==="Backspace")&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){removeLayer(sel);e.preventDefault()}
 });
+function drawBgs(){
+  const on=!!(cur&&cur.blank);$("#bgbox").classList.toggle("hide",!on);if(!on)return;
+  $("#bgs").innerHTML=CARDS.filter(c=>c.blank).map(c=>`<button class="bgsw ${c.id===cur.id?"on":""}" data-bg="${c.id}" style="background:linear-gradient(135deg,${c.g[0]},${c.g[1]})" aria-label="${esc(c.t)} background" title="${esc(c.t)}"></button>`).join("");
+}
+$("#bgs").onclick=e=>{const b=e.target.closest("[data-bg]");if(!b)return;const n=CARDS.find(c=>c.id===+b.dataset.bg);if(n){cur=n;drawBgs();drawPreview()}};
 function openEditor(id){
   cur=CARDS.find(c=>c.id===id);if(!cur)return;
   layers=defaultLayers(cur);sel=-1;$("#to").value="";$("#from").value="";$("#emojiBox").classList.add("hide");
-  drawPreview();drawSel();show("editor");history.pushState({e:1},"","#make");
+  drawPreview();drawSel();drawBgs();show("editor");history.pushState({e:1},"","#make");
 }
 $("#editBack").onclick=()=>{if(history.state&&history.state.e)history.back();else{show("main")}};
 $("#grid").addEventListener("click",()=>{});
@@ -571,7 +584,7 @@ async function loadEvents(){
   fixed.forEach(e=>{let d=new Date(today.getFullYear(),e.m-1,e.d);if(d<today)d=new Date(today.getFullYear()+1,e.m-1,e.d);all.push({date:d,name:e.name,cat:e.cat})});
   api.forEach(e=>all.push({date:new Date(e.date+"T00:00:00"),name:e.name,cat:catFor(e.name)}));
   const seen=new Set();
-  EVENTS=all.map(e=>({...e,days:Math.round((e.date-today)/864e5)})).filter(e=>e.days>=0&&e.days<=60).sort((a,b)=>a.date-b.date)
+  EVENTS=all.map(e=>({...e,days:Math.round((e.date-today)/864e5)})).filter(e=>e.days>=0&&e.days<=60&&CARDS.some(c=>vis(c)&&c.c===e.cat)).sort((a,b)=>a.date-b.date)
     .filter(e=>{const k=e.date.getTime()+e.cat;if(seen.has(k))return false;seen.add(k);return true}).slice(0,6);
   if(!EVENTS.length)return;
   $("#evgrid").innerHTML=EVENTS.map(e=>`<div class="tix"><div class="stub"><b>${e.date.getDate()}</b>${e.date.toLocaleString("en",{month:"short"})}</div><div class="info"><strong>${esc(e.name)}</strong><span class="note" style="margin:0">${when(e.days)}</span><button class="btn small" data-folder="${esc(e.cat)}">See cards</button></div></div>`).join("");
@@ -579,8 +592,8 @@ async function loadEvents(){
   const soon=EVENTS.filter(e=>e.days<=10);
   if(soon.length){
     const pool=[];
-    soon.forEach(e=>{const l=CARDS.filter(c=>c.c===e.cat);if(l.length&&!pool.includes(l[0]))pool.push(l[0])});
-    CARDS.filter(c=>c.c===soon[0].cat).forEach(c=>{if(pool.length<3&&!pool.includes(c))pool.push(c)});
+    soon.forEach(e=>{const l=CARDS.filter(c=>vis(c)&&c.c===e.cat);if(l.length&&!pool.includes(l[0]))pool.push(l[0])});
+    CARDS.filter(c=>vis(c)&&c.c===soon[0].cat).forEach(c=>{if(pool.length<3&&!pool.includes(c))pool.push(c)});
     if(pool.length){
       drawFan(pool);
       $("#soon").innerHTML=soon.slice(0,3).map(e=>`<span class="soonrow"><span>${esc(e.name)} is ${when(e.days)}.</span><button class="btn small" data-folder="${esc(e.cat)}">See cards</button></span>`).join("");
