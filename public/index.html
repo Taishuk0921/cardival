@@ -187,10 +187,7 @@ input[type=range]{width:100%;accent-color:var(--maroon)}
 @media(max-width:860px){.folders{gap:105px 14px;grid-template-columns:repeat(2,1fr);padding-top:95px}.elabel b{font-size:.95rem}.elabel i{font-size:.75rem}.eseal{font-size:.8rem}.egrid{grid-template-columns:repeat(8,1fr)}}
 @media(max-width:860px){.hero .wrap,.work,.talk .wrap{grid-template-columns:1fr}.fan{height:380px}.fc{width:172px;margin:-112px 0 0 -86px}.fc:nth-child(1){--x:-66px}.fc:nth-child(3){--x:66px}.fan:hover .fc:nth-child(1){--x:-66px}.fan:hover .fc:nth-child(3){--x:66px}.desk{position:static}section{padding:48px 0}.hero{padding-top:64px}.logo img{height:46px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.plusbox{aspect-ratio:1.45;border:3px dashed var(--bd);border-radius:10px;background:var(--pn);color:var(--tx);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
-.plusic{width:66px;height:66px;border-radius:50%;background:var(--gold);border:2px solid var(--bd);box-shadow:3px 3px 0 var(--bd);display:grid;place-items:center;font:700 2.6rem/1 var(--fb);color:var(--ink);transition:transform .3s}
-.plusbox:hover .plusic,.plusbox:focus-visible .plusic{transform:rotate(90deg) scale(1.08)}
-.plusbox b{font:1.25rem/1.1 var(--fd);margin-top:8px}.plusbox i{font-style:normal;color:var(--mut);font-size:.9rem}
+.eseal.plus{font:700 1.9rem/1 var(--fb);color:var(--ink)}
 .bgsw{width:42px;height:42px;border-radius:12px;border:2px solid var(--bd);cursor:pointer;padding:0}
 .bgsw.on{box-shadow:0 0 0 3px var(--pn),0 0 0 5px var(--maroon)}
 </style>
@@ -336,8 +333,8 @@ function drawFan(list){
   fan.onclick=e=>{const b=e.target.closest("[data-id]");if(b)openEditor(+b.dataset.id)};
 }
 function drawTape(){const words=["Happy Birthday","Merry Christmas","Happy New Year","Happy Victory Day","Congratulations","Thank you","With love","Make every moment special"];$("#tape").innerHTML=[...words,...words].map(w=>`<span>${esc(w)}</span>`).join("")}
-const THEME={"Birthday":["#f5b335","#e8506f","🎂"],"Love":["#e8506f","#a42a45","💕"],"Friendship":["#2fa896","#f5b335","🤝"],"Thank you":["#ff8a4c","#a42a45","🙏"],"Congrats":["#e8506f","#14776b","🎉"],"Eid":["#14776b","#f5b335","🌙"],"Puja":["#d9480f","#f5b335","🪔"],"New Year":["#1d3557","#f5b335","🎆"],"Pohela Boishakh":["#e63946","#f5b335","🌺"],"Victory Day":["#006a4e","#f42a41","🕊️"],"Martyred Intellectuals Day":["#2f6f9f","#a42a45","🕯️"],"Independence Day":["#006a4e","#f42a41","⭐"],"Language Day":["#b21f1f","#2a0e17","📖"],"Christmas":["#b3202c","#0e5a2e","🎄"]};
-function folderHTML(n,list){const t=THEME[n]||["#f5b335","#e8506f","🎉"];return `<button class="folder" data-folder="${esc(n)}" style="--c1:${t[0]};--c2:${t[1]}" aria-label="Open ${esc(n)} cards"><span class="eb"></span><span class="fcards">${list.slice(0,3).map(c=>`<span class="fcard">${face(c)}</span>`).join("")}</span><span class="efl"></span><span class="ef"></span><span class="eflap"></span><span class="eseal">${t[2]}</span><span class="elabel"><b>${esc(n)}</b><i>${list.length} cards</i></span></button>`}
+const THEME={"Blank":["#e8506f","#f5b335","+"],"Birthday":["#f5b335","#e8506f","🎂"],"Love":["#e8506f","#a42a45","💕"],"Friendship":["#2fa896","#f5b335","🤝"],"Thank you":["#ff8a4c","#a42a45","🙏"],"Congrats":["#e8506f","#14776b","🎉"],"Eid":["#14776b","#f5b335","🌙"],"Puja":["#d9480f","#f5b335","🪔"],"New Year":["#1d3557","#f5b335","🎆"],"Pohela Boishakh":["#e63946","#f5b335","🌺"],"Victory Day":["#006a4e","#f42a41","🕊️"],"Martyred Intellectuals Day":["#2f6f9f","#a42a45","🕯️"],"Independence Day":["#006a4e","#f42a41","⭐"],"Language Day":["#b21f1f","#2a0e17","📖"],"Christmas":["#b3202c","#0e5a2e","🎄"]};
+function folderHTML(n,list,o){o=o||{};const t=THEME[n]||["#f5b335","#e8506f","🎉"],lb=o.label||n,seal=o.seal||t[2];return `<button class="folder" data-folder="${esc(n)}" style="--c1:${t[0]};--c2:${t[1]}" aria-label="Open ${esc(lb)}"><span class="eb"></span><span class="fcards">${list.slice(0,3).map(c=>`<span class="fcard">${face(c)}</span>`).join("")}</span><span class="efl"></span><span class="ef"></span><span class="eflap"></span><span class="eseal${seal==="+"?" plus":""}">${seal}</span><span class="elabel"><b>${esc(lb)}</b><i>${esc(o.sub||list.length+" cards")}</i></span></button>`}
 function drawGallery(){
   const inF=!!cat;
   $("#folders").classList.toggle("hide",inF);$("#folderView").classList.toggle("hide",!inF);
@@ -345,7 +342,7 @@ function drawGallery(){
   if(!inF){
     const fl=CATS.filter(n=>CARDS.some(c=>vis(c)&&c.c===n));
     $("#count").textContent=fl.length+" occasions";
-    $("#folders").innerHTML='<button class="plusbox" data-folder="Blank" aria-label="Make your own blank card"><span class="plusic">+</span><b>Make your own</b><i>Start from a blank card</i></button>'+fl.map(n=>folderHTML(n,CARDS.filter(c=>vis(c)&&c.c===n))).join("");
+    $("#folders").innerHTML=folderHTML("Blank",[101,102,104].map(id=>CARDS.find(c=>c.id===id)).filter(Boolean),{label:"Make your own",sub:"Start from a blank card",seal:"+"})+fl.map(n=>folderHTML(n,CARDS.filter(c=>vis(c)&&c.c===n))).join("");
   }else{
     const list=cat==="Blank"?CARDS.filter(c=>c.blank):CARDS.filter(c=>vis(c)&&c.c===cat);$("#count").textContent=cat==="Blank"?"Pick a background":list.length+" cards";
     $("#grid").innerHTML=list.map(c=>`<button class="tile" data-id="${c.id}">${face(c)}<span class="cap">${esc(c.t)}</span></button>`).join("");
