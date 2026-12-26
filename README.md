@@ -41,3 +41,4 @@ Pohela Boishakh, Valentine's Day) are listed in `public/events.json` as month (m
 the home page shows its cards at the top. Moving dates (Eid, Puja) come from the calendar feed.
 To add a new occasion: add its name to the `CATS` list in `public/index.html`, add cards with that name in
 `cards.json`, and (optional) add its date to `events.json`.
+
